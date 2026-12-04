@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INTUITY — Comparatives &amp; Superlatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..600&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#F3F1ED;color:#14110E;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+em{font-style:normal;color:#9A6A3C;font-weight:700}
+.app{height:100dvh;max-width:820px;margin:0 auto;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom,0px)}
+
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 0 9px;border-bottom:1px solid #CFC8BC;flex:none}
+.back,.lvl{min-width:88px;font:600 .66rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#4A4541;text-decoration:none}
+.lvl{text-align:right;color:#6B645C}.lvl b{color:#14110E}
+.ttl{text-align:center;line-height:1}
+.ttl b{display:block;font:400 1.3rem Anton,Impact,sans-serif;letter-spacing:.14em}
+.ttl span{display:block;margin-top:3px;font:600 .6rem 'Geist Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#6B645C}
+
+/* tabs = what to study */
+.tabs{display:flex;gap:2px;padding:3px;border-radius:16px;background:rgba(118,118,128,.12);margin:12px 0 0;flex:none}
+.tab{flex:1;border:0;background:none;border-radius:13px;padding:8px 4px 7px;text-align:center;line-height:1.1;min-width:0}
+.tab b{display:block;font-weight:700;font-size:.9rem}
+.tab span{display:block;margin-top:3px;font:500 .58rem 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#6B645C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.on{background:#FBF8F3;box-shadow:0 1px 3px rgba(20,17,14,.14)}
+
+/* modes = how to study */
+.modes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 0;flex:none}
+.md{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;border:1px solid #DDD7CD;border-radius:12px;background:#FAF8F4;font:600 .62rem/1 Geist,sans-serif;color:#4A4541;transition:transform .15s,background .15s}
+.md:active{transform:scale(.96)}
+.md svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.md.on{background:#14110E;color:#FBF8F3;border-color:#14110E}
+.md u{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#4F6E63;text-decoration:none}
+.md.on u{background:#9CC4B5}
+
+/* stage */
+.stage{flex:1;min-height:0;overflow:auto;padding:12px 0 16px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.kicker{display:flex;align-items:center;gap:9px;font:600 .64rem 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#6B645C}
+.kicker:before{content:"";width:18px;height:6px;background:#C2956E}
+h2{font:400 clamp(1.6rem,6vw,2.2rem)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 8px}
+.lp{margin:0 0 10px;font-size:.95rem;line-height:1.45;color:#3A3530}
+.meta{display:flex;justify-content:space-between;font:500 .62rem/1 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#8A837A;margin:0 0 7px}
+.meta b{color:#14110E}
+.pb{height:4px;border-radius:4px;background:rgba(118,118,128,.16);overflow:hidden;margin-bottom:12px}
+.pb i{display:block;height:100%;background:#C2956E;transition:width .4s}
+
+/* list */
+.lt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(118,118,128,.12)}
+.seg button{border:0;background:none;height:30px;padding:0 13px;border-radius:999px;font:700 .62rem/1 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#4A4541}
+.seg button.on{background:#FBF8F3;color:#14110E;box-shadow:0 1px 2px rgba(20,17,14,.12)}
+.ask,.hintline{font:500 .58rem 'Geist Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8A837A;margin:0}
+.ask{text-align:center;margin-top:10px}
+.sec{margin:0 0 11px}
+.sec h3{margin:0 0 6px;font:600 .6rem 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#6B645C}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border:1px solid #DDD7CD;border-radius:999px;background:#FBF8F3;font-size:.9rem;font-weight:500;transition:transform .12s,box-shadow .12s}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.chip:hover{box-shadow:0 4px 12px -6px rgba(20,17,14,.4);transform:translateY(-1px)}
+
+/* the card in play */
+.pc{flex:1 1 auto;min-height:230px;max-height:420px;background:#FBF8F3;border:1px solid #E2DBD1;border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(20,17,14,.05),0 26px 44px -30px rgba(20,17,14,.55);transition:box-shadow .3s,border-color .3s}
+.pc.ok{border-color:#4F6E63;animation:pop .35s}
+.pc.ny{border-color:#B5583A;animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.015)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font:400 clamp(2.6rem,13vw,4.6rem)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;margin:auto 0 6px}
+.sent{font:400 clamp(1.15rem,4.6vw,1.6rem)/1.5 Geist,sans-serif;margin:auto 0 4px;color:#14110E}
+.bs{font:500 .64rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6B645C;margin:6px 0}
+.bs b{color:#14110E;font-size:.8rem}
+.gi{width:9.5ch;max-width:46vw;font:600 inherit/1 Geist,sans-serif;font-size:inherit;border:0;border-bottom:2px solid #14110E;background:rgba(194,149,110,.14);padding:2px 6px;border-radius:6px 6px 0 0;color:#14110E;outline:none;text-align:center}
+.gi:focus{background:rgba(194,149,110,.26)}
+.gi:disabled{opacity:1;color:#14110E;-webkit-text-fill-color:#14110E}
+.slot{display:inline-block;min-width:7.5ch;padding:0 8px;border-bottom:2px solid #14110E;background:rgba(194,149,110,.14);border-radius:6px 6px 0 0;text-align:center;font-weight:700}
+.fb{min-height:44px;font-size:.92rem;line-height:1.4;color:#4A4541}
+.fb b{color:#14110E}
+.rev{min-height:96px;text-align:center;font-size:.95rem;line-height:1.45;color:#4A4541}
+.fm{font:600 1.1rem/1.4 Geist,sans-serif;color:#14110E;margin:8px 0 4px}
+.rs{font-size:.9rem}
+.beats{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.beat{padding:4px 9px;border-radius:8px;background:#EDE5D8;border:1px solid #D8CDBB;font:600 .78rem 'Geist Mono',monospace;color:#3A3530}
+.beats small{align-self:center;margin-left:4px;font:500 .6rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6B645C}
+.btns{display:grid;gap:10px;margin-top:12px;flex:none}
+.btns.n2{grid-template-columns:1fr 1fr}.btns.n3{grid-template-columns:repeat(3,1fr)}
+.btns button,.opts button,.nx,.lnav button,.qo button{min-height:50px;border-radius:999px;border:0;background:rgba(118,118,128,.14);font:600 .72rem/1.1 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 12px}
+.btns button:active,.opts button:active{transform:scale(.97)}
+.btns .go,.lnav .go,.nx{background:#14110E;color:#FBF8F3}
+.nx{display:inline-flex;align-items:center;justify-content:center;padding:0 22px;margin-top:8px;min-height:40px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;flex:none}
+.opts button{min-height:58px;font:600 1rem/1.15 Geist,sans-serif;letter-spacing:0;text-transform:none;background:#FBF8F3;border:1px solid #DDD7CD;border-radius:16px}
+.opts button.ok,.qo button.ok{background:#4F6E63;color:#fff;border-color:#4F6E63}
+.opts button.ny,.qo button.ny{background:#B5583A;color:#fff;border-color:#B5583A}
+.opts button.pick{background:#14110E;color:#FBF8F3}
+
+/* learn */
+.lc{flex:1;display:flex;flex-direction:column;background:#FBF8F3;border:1px solid #E2DBD1;border-radius:20px;padding:16px 18px 14px;box-shadow:0 26px 44px -32px rgba(20,17,14,.55);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.dots{display:flex;gap:5px;margin-bottom:10px}
+.dots i{flex:1;height:4px;border-radius:4px;background:rgba(118,118,128,.2)}
+.dots i.d{background:#C2956E}.dots i.c{background:#14110E}
+.exs{display:grid;gap:5px;margin:2px 0 10px}
+.exh,.ex{display:grid;grid-template-columns:26px 1fr 1fr 1fr;align-items:center;gap:6px}
+.exh{font:500 .54rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A837A}
+.ex{border:1px solid #E2DBD1;background:#F6F2EA;border-radius:10px;padding:7px 8px;text-align:left;font-size:.95rem;font-weight:500}
+.ex .nb{width:22px;height:22px;border-radius:50%;background:#14110E;color:#FBF8F3;display:grid;place-items:center;font:600 .68rem 'Geist Mono',monospace}
+.exs.sents .ex{display:block;font-size:1rem;line-height:1.4}
+.qc{margin-top:auto;border-top:1px solid #E2DBD1;padding-top:10px}
+.qp{font-weight:600;font-size:.95rem;margin-bottom:8px}
+.qo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qo button{min-height:44px;font:600 .9rem Geist,sans-serif;letter-spacing:0;text-transform:none;background:#F6F2EA;border:1px solid #DDD7CD;border-radius:12px}
+.qf{min-height:20px;margin-top:6px;font-size:.85rem;color:#4A4541}
+.lnav{display:flex;gap:10px;margin-top:8px}.lnav button{flex:1}.lnav button:disabled{opacity:.4}
+
+/* lab */
+.lab{background:#FBF8F3;border:1px solid #E2DBD1;border-radius:20px;padding:16px 18px;box-shadow:0 26px 44px -32px rgba(20,17,14,.55)}
+.li{width:100%;height:52px;border:1px solid #C9C1B4;border-radius:14px;background:#F6F2EA;padding:0 16px;font:600 1.3rem Geist,sans-serif;outline:none}
+.li:focus{border-color:#14110E;background:#fff}
+.egs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.egs button{border:1px solid #DDD7CD;background:#F6F2EA;border-radius:999px;height:30px;padding:0 12px;font-size:.82rem;font-weight:500}
+.lo{min-height:230px}
+
+/* bars: the stretch */
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:190px;margin:10px 0 6px}
+.col{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
+.bl{font-weight:600;font-size:clamp(.82rem,3.4vw,1.05rem);line-height:1.15;margin-bottom:6px;min-height:2.3em;display:flex;align-items:flex-end}
+.bar{width:100%;border-radius:10px 10px 4px 4px;height:var(--h);background:linear-gradient(#D8BE9C,#C2956E);animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*.12s)}
+.col:nth-child(2) .bar{background:linear-gradient(#C2956E,#9A6A3C)}
+.col:nth-child(3) .bar{background:linear-gradient(#9A6A3C,#14110E)}
+@keyframes grow{from{height:4px}}
+.col small{margin-top:5px;font:500 .54rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6B645C}
+
+/* modal card */
+.ov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(243,241,237,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ov.open{display:flex}
+.mc{width:min(94vw,520px);max-height:94dvh;overflow:auto;background:#FBF8F3;border-radius:24px;padding:16px 20px 18px;box-shadow:0 18px 60px rgba(43,33,41,.22),0 1px 3px rgba(43,33,41,.08);animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.mh{display:flex;align-items:center;justify-content:space-between;font:600 .62rem 'Geist Mono',monospace;letter-spacing:.18em;color:#6B645C}
+.mh button{width:40px;height:40px;margin:-6px -10px 0 0;border:0;background:none;font-size:18px}
+.ck{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#EDE5D8;font:600 .64rem 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--d)}
+.why{margin:6px 0 10px;font-size:.92rem;line-height:1.45;color:#3A3530;text-align:center}
+.ex2{display:grid;gap:8px}
+.ex2 div{background:#F3EEE5;border-radius:12px;padding:9px 12px}
+.ex2 small{font:500 .56rem 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8A837A}
+.ex2 p{margin:3px 0 0;font-size:1rem;line-height:1.4}
+.mn{display:flex;gap:10px;margin-top:12px}
+.mn button{flex:1;height:46px;border-radius:999px;border:0;background:rgba(118,118,128,.14);font-size:20px}
+
+/* end */
+.end-c{width:min(92vw,520px);max-height:92dvh;overflow:auto;background:#FBF8F3;border-radius:24px;box-shadow:0 8px 40px rgba(43,33,41,.16);padding:24px;animation:rise .3s}
+.end-c h2{font-size:2.6rem;margin:4px 0 2px}
+.end-n{font:700 1.9rem Geist,sans-serif}
+.end-s{margin:2px 0 0;font:500 .7rem 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#6B645C}
+.rl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:.9rem}
+.rl li{background:#F3EEE5;border-radius:10px;padding:8px 11px;line-height:1.35}
+.rl u{text-decoration:line-through;color:#B5583A}
+.rl b{display:block;color:#4F6E63}
+.end-b{display:flex;gap:10px;margin-top:16px}
+.end-b button{flex:1;min-height:46px;border-radius:999px;border:0;background:rgba(118,118,128,.14);font:600 .68rem 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 10px}
+.end-b .go{background:#14110E;color:#FBF8F3}
+
+@media (max-width:440px){
+ .app{padding:0 12px}.back,.lvl{min-width:70px;font-size:.58rem}
+ .modes{gap:4px}.md{font-size:.56rem;padding:7px 0 6px}
+ .tab span{font-size:.5rem;letter-spacing:.04em}
+ .pc{padding:16px 14px 12px}.bars{height:170px;gap:8px}
+ .exh,.ex{grid-template-columns:24px 1fr 1.2fr 1.2fr;font-size:.85rem}
+}
+@media (max-height:640px){.bars{height:140px}.pc{min-height:190px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <a class="back" href="/" id="back">← Grammar</a>
+    <div class="ttl"><b>INTUITY</b><span>Comparatives</span></div>
+    <span class="lvl">Level <b>B1–B2</b></span>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="What to study"></nav>
+  <nav class="modes" id="modes" aria-label="How to practise"></nav>
+  <main class="stage" id="stage"></main>
+</div>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="mc" role="dialog" aria-modal="true" aria-label="Adjective card">
+    <div class="mh"><span id="cpos"></span><button id="cx" aria-label="Close">✕</button></div>
+    <div id="cb"></div>
+    <div class="mn"><button id="cp" aria-label="Previous">‹</button><button id="cn" aria-label="Next">›</button></div>
+  </div>
+</div>
+
+<div class="ov" id="end" aria-hidden="true">
+  <div class="end-c" role="dialog" aria-modal="true">
+    <div class="kicker" id="eK"></div>
+    <h2 id="eW"></h2>
+    <div class="end-n" id="eN"></div>
+    <p class="end-s" id="eS"></p>
+    <div id="eL"></div>
+    <div class="end-b"><button id="eA">Again</button><button class="go" id="eX"></button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const ls=(k,d)=>{try{return localStorage.getItem('intuity.cmp.'+k)||d}catch(e){return d}};
+const ss=(k,v)=>{try{localStorage.setItem('intuity.cmp.'+k,v)}catch(e){}};
+
+/* ---------- RULES ---------- */
+const R={
+ er:{tag:'+ er / est',dot:'#C2956E',why:'One beat, so it simply takes <b>-er</b> / <b>-est</b>.',hint:'One beat: add -er / -est.'},
+ e:{tag:'+ r / st',dot:'#D8BE9C',why:'It already ends in <b>-e</b>, so add only <b>-r</b> / <b>-st</b>.',hint:'Ends in -e: add only -r / -st.'},
+ dbl:{tag:'double + er / est',dot:'#9A6A3C',why:'One short vowel + one consonant: <b>double</b> the consonant, then add -er / -est.',hint:'Double the last letter, then -er / -est.'},
+ y:{tag:'y → ier / iest',dot:'#B5583A',why:'Consonant + <b>y</b>: change the <b>y</b> to <b>i</b>, then add -er / -est. Two beats ending in -y count as short.',hint:'Change y to i, then -er / -est.'},
+ more:{tag:'more / most',dot:'#4F6E63',why:'Long adjectives (and -ing, -ed, -ful, -ous ones) never change. Put <b>more</b> / <b>most</b> in front.',hint:'Long word: more / most before it.'},
+ irr:{tag:'odd one',dot:'#14110E',why:'Irregular: learn it by heart.',hint:'Irregular: learn it by heart.'},
+ either:{tag:'er or more',dot:'#8A837A',why:'Some two-beat words accept <b>both</b> patterns.',hint:'Both patterns work.'}
+};
+
+/* base, comparative, superlative, rule, beats, alternatives */
+const raw=[
+['tall','taller','tallest','er','tall'],['fast','faster','fastest','er','fast'],['cheap','cheaper','cheapest','er','cheap'],['old','older','oldest','er','old'],
+['small','smaller','smallest','er','small'],['young','younger','youngest','er','young'],['cold','colder','coldest','er','cold'],['strong','stronger','strongest','er','strong'],
+['quick','quicker','quickest','er','quick'],['slow','slower','slowest','er','slow'],
+['nice','nicer','nicest','e','nice'],['large','larger','largest','e','large'],['safe','safer','safest','e','safe'],['wide','wider','widest','e','wide'],['brave','braver','bravest','e','brave'],
+['big','bigger','biggest','dbl','big'],['hot','hotter','hottest','dbl','hot'],['thin','thinner','thinnest','dbl','thin'],['sad','sadder','saddest','dbl','sad'],['wet','wetter','wettest','dbl','wet'],
+['happy','happier','happiest','y','hap·py'],['easy','easier','easiest','y','ea·sy'],['funny','funnier','funniest','y','fun·ny'],['busy','busier','busiest','y','bu·sy'],
+['noisy','noisier','noisiest','y','noi·sy'],['heavy','heavier','heaviest','y','hea·vy'],['lucky','luckier','luckiest','y','luck·y'],['early','earlier','earliest','y','ear·ly'],['tidy','tidier','tidiest','y','ti·dy'],
+['expensive','more expensive','most expensive','more','ex·pen·sive'],['beautiful','more beautiful','most beautiful','more','beau·ti·ful'],
+['interesting','more interesting','most interesting','more','in·ter·est·ing'],['dangerous','more dangerous','most dangerous','more','dan·ger·ous'],
+['comfortable','more comfortable','most comfortable','more','com·fort·a·ble'],['difficult','more difficult','most difficult','more','dif·fi·cult'],
+['popular','more popular','most popular','more','pop·u·lar'],['important','more important','most important','more','im·por·tant'],
+['delicious','more delicious','most delicious','more','de·li·cious'],['exciting','more exciting','most exciting','more','ex·cit·ing'],
+['serious','more serious','most serious','more','se·ri·ous'],['famous','more famous','most famous','more','fa·mous'],
+['modern','more modern','most modern','more','mod·ern'],['boring','more boring','most boring','more','bor·ing'],['careful','more careful','most careful','more','care·ful'],
+['helpful','more helpful','most helpful','more','help·ful'],['patient','more patient','most patient','more','pa·tient'],['crowded','more crowded','most crowded','more','crowd·ed'],['worried','more worried','most worried','more','wor·ried'],
+['good','better','best','irr','good'],['bad','worse','worst','irr','bad'],['far','further','furthest','irr','far',{c:['farther'],s:['farthest']}],
+['little','less','least','irr','lit·tle'],['many','more','most','irr','man·y']
+];
+const ITEMS=raw.map(a=>({b:a[0],c:a[1],s:a[2],rule:a[3],y:a[4],alt:a[5]}));
+const IT=b=>ITEMS.find(i=>i.b===b);
+const beats=i=>i.y.split('·').length;
+const grp=i=>i.rule==='more'?'l':i.rule==='irr'?'i':'s';
+
+/* a comparative sentence and a superlative one for every adjective */
+const S={
+tall:['My brother is ___ than my dad.','Mount Everest is the ___ mountain in the world.'],
+fast:['A train is ___ than a bus.','The cheetah is the ___ animal on land.'],
+cheap:['Buses are ___ than taxis.','This is the ___ phone in the shop.'],
+old:['My laptop is ___ than yours.','That is the ___ building in town.'],
+small:['A mouse is ___ than a cat.','Monaco is one of the ___ countries in Europe.'],
+young:['Ana is ___ than her sister.','He is the ___ player in the team.'],
+cold:['Today is ___ than yesterday.','January is the ___ month of the year.'],
+strong:['Tom is ___ than his brother.','She is the ___ person I know.'],
+quick:['This route is ___ than that one.','Who is the ___ runner in your class?'],
+slow:['Snails are ___ than turtles.','That was the ___ lesson ever.'],
+nice:['This café is ___ than the old one.','It was the ___ day of the holiday.'],
+large:['Brazil is ___ than Portugal.','Russia is the ___ country in the world.'],
+safe:['Flying is ___ than driving.','This is the ___ part of the city.'],
+wide:['The Amazon is ___ than the Thames.','That is the ___ road in town.'],
+brave:['He is ___ than he looks.','She was the ___ girl in the class.'],
+big:['An elephant is ___ than a horse.','A blue whale is the ___ animal on Earth.'],
+hot:['July is ___ than May.','August is the ___ month of the year.'],
+thin:['This book is ___ than that one.','It is the ___ phone I have ever seen.'],
+sad:['The film was ___ than the book.','That was the ___ day of my life.'],
+wet:['Today is ___ than yesterday.','This is the ___ winter for years.'],
+happy:['I am ___ now than I was last year.','It was the ___ day of my life.'],
+easy:['Maths is ___ than physics for me.','This is the ___ exercise in the book.'],
+funny:['My uncle is ___ than my dad.','She is the ___ person in our class.'],
+busy:['Fridays are ___ than Mondays.','Saturday is the ___ day in the shop.'],
+noisy:['The city is ___ than the village.','This is the ___ room in the school.'],
+heavy:['A bag of sand is ___ than a bag of flour.','That is the ___ box in the van.'],
+lucky:['You are ___ than me today.','He is the ___ boy in the world.'],
+early:['I get up ___ than my sister.','Tom arrived the ___ of all.'],
+tidy:['My room is ___ than yours.','Maria has the ___ desk in the class.'],
+expensive:['Gold is ___ than silver.','This is the ___ restaurant in town.'],
+beautiful:['Lisbon is ___ than Madrid, I think.','That is the ___ view I have ever seen.'],
+interesting:['This book is ___ than the film.','It was the ___ lesson of the week.'],
+dangerous:['Motorbikes are ___ than bikes.','It is the ___ road in the area.'],
+comfortable:['This sofa is ___ than that chair.','It is the ___ bed I have ever slept in.'],
+difficult:['French is ___ than English for me.','That was the ___ exam this year.'],
+popular:['Football is ___ than tennis here.','It is the ___ song of the summer.'],
+important:['Health is ___ than money.','Family is the ___ thing in life.'],
+delicious:['This cake is ___ than that one.','It is the ___ pizza in town.'],
+exciting:['The match was ___ than I expected.','It was the ___ trip of my life.'],
+serious:['This problem is ___ than we thought.','It is the ___ problem we have.'],
+famous:['Ronaldo is ___ than most singers.','He is the ___ person in our town.'],
+modern:['This school is ___ than the old one.','It is the ___ building in the city.'],
+boring:['The second film was ___ than the first.','That was the ___ lecture ever.'],
+careful:['Be ___ than last time!','She is the ___ driver in the family.'],
+helpful:['Ben is ___ than his brother.','She is the ___ teacher at school.'],
+patient:['Anna is ___ than me.','He is the ___ man I know.'],
+crowded:['The beach is ___ in August than in May.','It is the ___ street in the city.'],
+worried:['I am ___ about the exam than you are.','She is the ___ person in the family.'],
+good:['This pizza is ___ than that one.','She is the ___ player in the team.'],
+bad:['The weather is ___ today than yesterday.','That was the ___ film of the year.'],
+far:['The airport is ___ than the station.','Who lives the ___ from school?'],
+little:['I have ___ time than you.','She has the ___ money of all.'],
+many:['There are ___ people here than yesterday.','Who has the ___ points?']
+};
+
+/* ---------- LESSONS: one card per rule, each with a quick check ---------- */
+const L={
+short:[
+ {t:'One beat? Add -er / -est',h:'Short adjectives <b>grow</b>. Clap the word: one clap, add a suffix.',ex:['tall','fast','cold'],q:{p:'A train is ___ than a bus. (fast)',o:['faster','more fast','fastest'],a:0}},
+ {t:'Ends in -e? Add only -r / -st',h:'The <b>-e</b> is already there, so do not write it twice.',ex:['nice','large','safe'],q:{p:'Brazil is ___ than Portugal. (large)',o:['larger','largeer','more large'],a:0}},
+ {t:'Short vowel + one consonant? Double it',h:'One vowel, one consonant at the end: <b>double</b> the consonant so the vowel stays short.',ex:['big','hot','thin'],q:{p:'July is ___ than May. (hot)',o:['hoter','hotter','more hot'],a:1}},
+ {t:'Consonant + y? y becomes i',h:'Two beats ending in <b>-y</b> are still short words. Swap <b>y → i</b>, then add the suffix.',ex:['happy','easy','busy'],q:{p:'Fridays are ___ than Mondays. (busy)',o:['busyer','busier','more busy'],a:1}},
+ {t:'Than and the',h:'<b>Comparative</b>: two things, with <b>than</b>. <b>Superlative</b>: the top of a group, with <b>the</b> (and <b>in</b> / <b>of</b>).',s:['Tom is <em>taller than</em> Ana.','Tom is <em>the tallest</em> boy <em>in</em> the class.','Tom is <em>the tallest of</em> all.'],q:{p:'Which one is the superlative?',o:['taller than','the tallest','more tall'],a:1}}],
+long:[
+ {t:'Three beats or more? more / most',h:'Long adjectives <b>never change</b>. The little words do the work.',ex:['expensive','beautiful','interesting'],q:{p:'This book is ___ than the film. (interesting)',o:['interestinger','more interesting','most interesting'],a:1}},
+ {t:'Never both',h:'Pick <b>one</b> method: a suffix <b>or</b> more / most. <em>more taller</em> and <em>more expensiver</em> are wrong.',ex:['dangerous','comfortable','difficult'],q:{p:'Which one is correct?',o:['more difficult','more difficulter','difficulter'],a:0}},
+ {t:'-ing, -ed, -ful, -ous',h:'Even with <b>two beats</b>, these endings take more / most.',ex:['boring','worried','careful','famous'],q:{p:'The film was ___ than the book. (boring)',o:['boringer','more boring','most boring'],a:1}},
+ {t:'Going down: less / least',h:'<b>less</b> and <b>least</b> work with every adjective, short or long.',raw:[['expensive','less expensive','least expensive'],['tall','less tall','least tall'],['difficult','less difficult','least difficult']],q:{p:'The opposite of "more difficult" is …',o:['less difficult','difficulter','not difficult'],a:0}}],
+irr:[
+ {t:'Good, better, best',h:'Two of the most useful adjectives break every rule.',ex:['good','bad'],q:{p:'She is the ___ player. (good)',o:['goodest','best','most good'],a:1}},
+ {t:'Far, little, many',h:'<b>far</b> also has <em>farther / farthest</em> for distance. <b>little</b> and <b>many</b> measure amounts.',ex:['far','little','many'],q:{p:'I have ___ time than you. (little)',o:['littler','less','more little'],a:1}},
+ {t:'Learn them by heart',h:'There is no pattern. Say them aloud until they feel automatic.',ex:['good','bad','far','little','many'],q:{p:'The weather is ___ today. (bad)',o:['worse','badder','more bad'],a:0}}],
+mix:[
+ {t:'Step 1: count the beats',h:'Clap the word. <b>One beat</b> → -er / -est.',ex:['tall','small','expensive'],q:{p:'How many beats has "beautiful"?',o:['2','3','4'],a:1}},
+ {t:'Step 2: two beats ending in -y',h:'<b>happy, easy, funny</b>: still short. y → i, then -er / -est.',ex:['happy','easy','funny'],q:{p:'easy → ?',o:['easyer','easier','more easy'],a:1}},
+ {t:'Step 3: anything else long',h:'Two beats or more, not ending in -y? <b>more / most</b>.',ex:['boring','modern','careful'],q:{p:'modern → ?',o:['modernest','most modern','modernner'],a:1}},
+ {t:'Step 4: the odd ones',h:'Check the five that break the rules first.',ex:['good','bad','far'],q:{p:'bad → ?',o:['worse','badder','more bad'],a:0}},
+ {t:'Than and the',h:'<b>Comparative</b>: two things, with <b>than</b>. <b>Superlative</b>: the top of a group, with <b>the</b>.',s:['This book is <em>more interesting than</em> that one.','It is <em>the most interesting</em> book <em>in</em> the shop.'],q:{p:'Which one is the superlative?',o:['more interesting than','the most interesting','interestinger'],a:1}}]
+};
+
+/* ---------- STATE ---------- */
+const TABS=[['short','Short','-er · -est'],['long','Long','more · most'],['irr','Odd','good → best'],['mix','Mix','everything']];
+const MODES=[['list','List'],['learn','Learn'],['sort','Sort'],['gap','Gap-fill'],['choose','Choose'],['test','Test'],['lab','Lab']];
+const ICO={
+ list:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ learn:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>',
+ sort:'<path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/>',
+ gap:'<path d="M4 8h16M4 16h6M13 17h7"/>',
+ choose:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+ test:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>'
+};
+let tab=ls('tab','short'), mode=ls('mode','list'), view='base', run=null, locked=false, nextCb=null, lsn={};
+if(!TABS.some(t=>t[0]===tab))tab='short';
+if(!MODES.some(m=>m[0]===mode))mode='list';
+const stage=$('stage');
+const pool=()=>tab==='mix'?ITEMS:ITEMS.filter(i=>grp(i)===({short:'s',long:'l',irr:'i'})[tab]);
+const MN=k=>MODES.find(m=>m[0]===k)[1], TN=k=>TABS.find(t=>t[0]===k)[1];
+
+/* highlight what changed in a form */
+function hl(b,f){
+ if(/^(more|most|less|least) /.test(f)){const p=f.split(' ');return '<em>'+p[0]+'</em> '+esc(p.slice(1).join(' '))}
+ let i=0;while(i<b.length&&i<f.length&&b[i]===f[i])i++;
+ return esc(f.slice(0,i))+'<em>'+esc(f.slice(i))+'</em>';
+}
+const fillS=(s,f)=>esc(s).replace('___','<b>'+esc(f)+'</b>');
+function beatsHTML(it){return '<div class="beats">'+it.y.split('·').map(x=>'<span class="beat">'+esc(x)+'</span>').join('')+'<small>'+beats(it)+(beats(it)>1?' beats':' beat')+'</small></div>'}
+function bars(w){
+ const T=['adjective','comparative','superlative'],H=['38px','76px','114px'];
+ return '<div class="bars">'+w.map((x,k)=>'<div class="col"><span class="bl">'+(k?hl(w[0],x):esc(x))+'</span><div class="bar" style="--h:'+H[k]+';--n:'+k+'"></div><small>'+T[k]+'</small></div>').join('')+'</div>';
+}
+
+/* ---------- CHROME ---------- */
+function drawTabs(){
+ $('tabs').innerHTML=TABS.map(t=>'<button class="tab'+(t[0]===tab?' on':'')+'" role="tab" data-t="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join('');
+ [].forEach.call($('tabs').querySelectorAll('.tab'),b=>b.onclick=()=>{tab=b.dataset.t;ss('tab',tab);run=null;render()});
+}
+function drawModes(){
+ $('modes').innerHTML=MODES.map(m=>{const k=m[0],done=!'list lab'.includes(k)&&ls('done.'+tab+'.'+k,'');
+  return '<button class="md'+(k===mode?' on':'')+'" data-m="'+k+'">'+(done?'<u></u>':'')+'<svg viewBox="0 0 24 24">'+ICO[k]+'</svg><span>'+m[1]+'</span></button>'}).join('');
+ [].forEach.call($('modes').querySelectorAll('.md'),b=>b.onclick=()=>{mode=b.dataset.m;ss('mode',mode);render()});
+}
+function render(){
+ drawTabs();drawModes();locked=false;nextCb=null;stage.scrollTop=0;
+ if(mode==='list')rList();else if(mode==='learn')rLearn();else if(mode==='lab')rLab();else renderRun();
+}
+
+/* ---------- LIST ---------- */
+function sections(p){
+ const out=[],add=(n,l,d)=>{if(l.length)out.push({n,l,d})};
+ ['er','e','dbl','y'].forEach(r=>add(R[r].tag,p.filter(i=>i.rule===r),R[r].dot));
+ const m=p.filter(i=>i.rule==='more');
+ add('3+ beats: more / most',m.filter(i=>beats(i)>=3),R.more.dot);
+ add('2 beats, still more / most',m.filter(i=>beats(i)<3),R.more.dot);
+ add('Odd ones',p.filter(i=>i.rule==='irr'),R.irr.dot);
+ return out;
+}
+function rList(){
+ const secs=sections(pool()),flat=[];
+ secs.forEach(s=>s.l.forEach(i=>flat.push(i)));
+ let n=0;
+ stage.innerHTML='<div class="lt"><div class="seg" id="vw"><button data-v="base">Word</button><button data-v="c">Comparative</button><button data-v="s">Superlative</button></div><p class="hintline">Tap a word</p></div>'+
+  secs.map(s=>'<div class="sec"><h3>'+s.n+'</h3><div class="chips">'+s.l.map(i=>{const t=view==='base'?esc(i.b):view==='c'?hl(i.b,i.c):hl(i.b,i.s);
+   return '<button class="chip" data-i="'+(n++)+'"><i style="background:'+s.d+'"></i><span>'+t+'</span></button>'}).join('')+'</div></div>').join('');
+ [].forEach.call($('vw').querySelectorAll('button'),b=>{b.classList.toggle('on',b.dataset.v===view);b.onclick=()=>{view=b.dataset.v;rList()}});
+ [].forEach.call(stage.querySelectorAll('.chip'),b=>b.onclick=()=>openCard(flat,+b.dataset.i));
+}
+
+/* ---------- MODAL CARD ---------- */
+let cardList=[],cardIdx=0;
+function openCard(list,i){cardList=list;cardIdx=i;drawCard();$('ov').classList.add('open')}
+function drawCard(){
+ const it=cardList[cardIdx],r=R[it.rule],s=S[it.b];
+ $('cb').innerHTML='<div class="ck"><span class="tag" style="--d:'+r.dot+'"><i></i>'+r.tag+'</span>'+beatsHTML(it)+'</div>'+bars([it.b,it.c,it.s])+
+  '<p class="why">'+r.why+'</p><div class="ex2"><div><small>Comparative</small><p>'+fillS(s[0],it.c)+'</p></div><div><small>Superlative</small><p>'+fillS(s[1],it.s)+'</p></div></div>';
+ $('cpos').textContent=(cardIdx+1)+' / '+cardList.length;
+}
+const step=d=>{cardIdx=(cardIdx+d+cardList.length)%cardList.length;drawCard()};
+$('cp').onclick=()=>step(-1);$('cn').onclick=()=>step(1);
+const closeOv=id=>$(id).classList.remove('open');
+$('cx').onclick=()=>closeOv('ov');
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv('ov')});
+
+/* ---------- LEARN ---------- */
+function rLearn(){
+ const ls_=L[tab],n=ls_.length,i=Math.min(lsn[tab]||0,n-1),x=ls_[i],items=(x.ex||[]).map(IT);
+ let rows='';
+ if(x.s)rows='<div class="exs sents">'+x.s.map(t=>'<div class="ex">'+t+'</div>').join('')+'</div>';
+ else if(x.raw)rows='<div class="exs">'+x.raw.map(r=>'<div class="ex" style="grid-template-columns:1fr 1fr 1fr"><span>'+esc(r[0])+'</span><span>'+hl(r[0],r[1])+'</span><span>'+hl(r[0],r[2].replace(/^least/,'most').replace(/^most/,'most'))+'</span></div>').join('').replace(/most /g,'least ').replace(/<em>least<\/em> /g,'<em>the least</em> ')+'</div>';
+ else rows='<div class="exs"><div class="exh"><span>#</span><span>adjective</span><span>comparative</span><span>superlative</span></div>'+items.map((it,k)=>'<button class="ex" data-k="'+k+'"><b class="nb">'+beats(it)+'</b><span>'+esc(it.b)+'</span><span>'+hl(it.b,it.c)+'</span><span>'+hl(it.b,it.s)+'</span></button>').join('')+'</div>';
+ stage.innerHTML='<div class="lc"><div class="dots">'+ls_.map((_,k)=>'<i class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('')+'</div>'+
+  '<div class="kicker">Rule '+(i+1)+' of '+n+'</div><h2>'+x.t+'</h2><p class="lp">'+x.h+'</p>'+rows+
+  '<div class="qc"><div class="qp">Quick check: '+esc(x.q.p)+'</div><div class="qo">'+x.q.o.map((o,k)=>'<button data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="qf" id="qf"></div></div>'+
+  '<div class="lnav"><button id="lb"'+(i?'':' disabled')+'>‹ Back</button><button class="go" id="ln">'+(i===n-1?'Now practise →':'Next ›')+'</button></div></div>';
+ [].forEach.call(stage.querySelectorAll('.ex[data-k]'),b=>b.onclick=()=>openCard(items,+b.dataset.k));
+ [].forEach.call(stage.querySelectorAll('.qo button'),b=>b.onclick=()=>{
+  const ok=+b.dataset.k===x.q.a;b.classList.add(ok?'ok':'ny');
+  $('qf').innerHTML=ok?'✓ Right. <b>'+esc(x.q.o[x.q.a])+'</b>':'Not yet. Try another.';
+ });
+ $('lb').onclick=()=>{lsn[tab]=i-1;rLearn()};
+ $('ln').onclick=()=>{if(i===n-1){ss('done.'+tab+'.learn','1');lsn[tab]=0;mode='sort';ss('mode',mode);render()}else{lsn[tab]=i+1;rLearn()}};
+}
+
+/* ---------- LAB: type any adjective ---------- */
+const IRR={good:['better','best'],bad:['worse','worst'],far:['further','furthest'],little:['less','least'],many:['more','most'],much:['more','most'],well:['better','best']};
+const EITHER=['clever','quiet','simple','narrow','gentle','polite','common','pleasant','shallow','cruel','handsome','stupid'];
+function beatsOf(w){const x=/e$/.test(w)&&!/[^aeiouy]le$/.test(w)?w.slice(0,-1):w;return Math.max(1,(x.match(/[aeiouy]+/g)||[]).length)}
+function make(w){
+ w=w.trim().toLowerCase();if(!/^[a-z]{2,20}$/.test(w))return null;
+ const n=beatsOf(w);
+ if(IRR[w])return{rule:'irr',c:IRR[w][0],s:IRR[w][1],n};
+ const more={rule:'more',c:'more '+w,s:'most '+w,n};
+ if(n>=2&&/(ing|ed|ful|ous|ish|less|al|ic|ive|ent|ant|ible|able)$/.test(w))return more;
+ if(n===2&&EITHER.includes(w)){const e=/e$/.test(w);return{rule:'either',c:w+(e?'r':'er'),s:w+(e?'st':'est'),c2:'more '+w,s2:'most '+w,n}}
+ if(n>2)return more;
+ if(n===2&&!/[^aeiouy]y$/.test(w))return more;
+ if(/[^aeiouy]y$/.test(w))return{rule:'y',c:w.slice(0,-1)+'ier',s:w.slice(0,-1)+'iest',n};
+ if(/e$/.test(w))return{rule:'e',c:w+'r',s:w+'st',n};
+ if(n===1&&/[^aeiou][aeiou][^aeiouwxy]$/.test(w))return{rule:'dbl',c:w+w.slice(-1)+'er',s:w+w.slice(-1)+'est',n};
+ return{rule:'er',c:w+'er',s:w+'est',n};
+}
+function rLab(){
+ stage.innerHTML='<div class="lab"><div class="kicker">Stretch Lab</div><h2>Type any adjective</h2><p class="lp">Watch it grow. A guide, not a dictionary.</p>'+
+  '<input id="li" class="li" placeholder="spicy, clever, thin …" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+  '<div class="egs">'+['pretty','thin','clever','tired','polite','delicious','shy'].map(w=>'<button data-w="'+w+'">'+w+'</button>').join('')+'</div><div class="lo" id="lo"></div></div>';
+ const go=()=>{const v=$('li').value,m=make(v);
+  if(!v.trim()){$('lo').innerHTML='<p class="lp">Try a word above.</p>';return}
+  if(!m){$('lo').innerHTML='<p class="lp">Letters only, please.</p>';return}
+  const w=v.trim().toLowerCase(),r=R[m.rule];
+  $('lo').innerHTML='<div class="ck"><span class="tag" style="--d:'+r.dot+'"><i></i>'+r.tag+'</span><span class="hintline">≈ '+m.n+(m.n>1?' beats':' beat')+'</span></div>'+bars([w,m.c,m.s])+'<p class="why">'+r.why+(m.c2?'<br><b>'+esc(m.c)+'</b> or <b>'+esc(m.c2)+'</b>':'')+'</p>';
+ };
+ $('li').oninput=go;go();
+ [].forEach.call(stage.querySelectorAll('.egs button'),b=>b.onclick=()=>{$('li').value=b.dataset.w;go()});
+}
+
+/* ---------- RUNS: sort, gap-fill, choose, test ---------- */
+const N={sort:10,gap:10,choose:10,test:12};
+function qsFor(kind){
+ if(kind==='sort'){const odd=tab==='irr'||tab==='mix';return shuf(odd?ITEMS:ITEMS.filter(i=>i.rule!=='irr')).slice(0,N.sort).map(it=>({it}))}
+ let all=[];pool().forEach(it=>{all.push({it,k:'c'});all.push({it,k:'s'})});
+ all=shuf(all).slice(0,N[kind]);
+ all.forEach((q,i)=>q.t=kind==='gap'?'g':kind==='choose'?'m':(i%2?'g':'m'));
+ return all;
+}
+const newRun=kind=>({kind,qs:qsFor(kind),i:0,right:0,streak:0,top:0,log:[]});
+const bestKey=()=>'best.'+tab+'.'+mode;
+function meta(){
+ const n=run.qs.length;
+ return '<div class="meta"><span>'+Math.min(run.i+1,n)+' / '+n+'</span>'+(mode==='test'?'<span>No hints · answers at the end</span>':'<span>Run <b>'+run.streak+'</b> · Best <b>'+Math.max(+ls(bestKey(),0),run.right)+'</b></span>')+'</div><div class="pb"><i style="width:'+(run.i/n*100)+'%"></i></div>';
+}
+function renderRun(){
+ if(!run||run.kind!==mode)run=newRun(mode);
+ if(run.i>=run.qs.length)return endRun();
+ locked=false;nextCb=null;
+ const q=run.qs[run.i];
+ if(mode==='sort')rSort(q);else if(q.t==='g')rGap(q);else rChoose(q);
+}
+function record(q,ok,given){run.log.push({q,ok,given});if(ok){run.right++;run.streak++;run.top=Math.max(run.top,run.streak)}else run.streak=0}
+function advance(){run.i++;nextCb=null;renderRun()}
+function armNext(){setTimeout(()=>{nextCb=advance},150)}
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/^the /,'');
+const form=q=>q.k==='c'?q.it.c:q.it.s;
+const answers=q=>[form(q)].concat((q.it.alt&&q.it.alt[q.k])||[]);
+
+/* sort: which pattern does it need? */
+function sortKey(it){return it.rule==='more'?'more':it.rule==='irr'?'odd':'er'}
+function sortWhy(it){
+ if(it.rule==='irr')return 'Irregular: learn it by heart.';
+ if(it.rule==='more')return beats(it)>=3?'<b>3+ beats</b> → more / most.':'<b>2 beats</b>, not ending in -y → more / most.';
+ if(it.rule==='y')return '<b>2 beats ending in -y</b> → y becomes i, then -er / -est.';
+ return '<b>1 beat</b> → -er / -est'+(it.rule==='e'?' (just -r / -st after -e).':it.rule==='dbl'?' (double the last letter).':'.');
+}
+function rSort(q){
+ const it=q.it,odd=tab==='irr'||tab==='mix';
+ stage.innerHTML=meta()+'<div class="pc" id="pc"><div class="kicker">How does it grow?</div><div class="big">'+esc(it.b)+'</div><div class="rev" id="rev"></div></div>'+
+  '<div class="btns n'+(odd?3:2)+'" id="bt"><button data-a="er">-er / -est</button><button data-a="more">more / most</button>'+(odd?'<button data-a="odd">Odd one</button>':'')+'</div><p class="ask">Tap what the word needs</p>';
+ [].forEach.call($('bt').querySelectorAll('button'),b=>b.onclick=()=>{
+  if(locked)return;locked=true;
+  const ok=b.dataset.a===sortKey(it);record(q,ok,b.dataset.a);
+  $('rev').innerHTML=beatsHTML(it)+'<div class="fm">'+esc(it.b)+' → '+hl(it.b,it.c)+' → '+hl(it.b,it.s)+'</div><div class="rs">'+sortWhy(it)+'</div>'+(ok?'':'<button class="nx" id="nx">Next ›</button>');
+  $('pc').classList.add(ok?'ok':'ny');
+  if(ok)setTimeout(advance,1500);else{$('nx').onclick=advance;armNext()}
+ });
+}
+
+/* gap-fill: type it */
+function rGap(q){
+ const it=q.it,p=S[it.b][q.k==='c'?0:1].split('___'),test=mode==='test';
+ stage.innerHTML=meta()+'<div class="pc" id="pc"><div class="kicker">'+(test?'Type the form':'Fill the gap')+'</div><p class="sent">'+esc(p[0])+'<input id="gi" class="gi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your answer">'+esc(p[1])+'</p><div class="bs">adjective: <b>'+esc(it.b)+'</b></div><div class="fb" id="fb"></div></div>'+
+  '<div class="btns n2">'+(test?'<button id="hn" style="visibility:hidden">Hint</button>':'<button id="hn">Hint</button>')+'<button id="ck" class="go">'+(test?'Next ›':'Check')+'</button></div>';
+ const gi=$('gi');gi.focus();
+ $('hn').onclick=()=>{$('fb').innerHTML='Hint: '+R[it.rule].hint;gi.focus()};
+ const chk=()=>{
+  if(locked)return;const v=norm(gi.value);if(!v){gi.focus();return}
+  locked=true;const ok=answers(q).includes(v);record(q,ok,gi.value.trim());gi.disabled=true;
+  if(test){advance();return}
+  $('pc').classList.add(ok?'ok':'ny');
+  $('fb').innerHTML=ok?'✓ Right. <b>'+esc(form(q))+'</b>':'Not yet. It is <b>'+esc(form(q))+'</b>. '+R[it.rule].why;
+  if(ok)setTimeout(advance,1100);else{const c=$('ck');c.textContent='Next ›';c.onclick=advance;$('hn').disabled=true;armNext()}
+ };
+ $('ck').onclick=chk;
+ gi.onkeydown=e=>{if(e.key==='Enter')chk()};
+}
+
+/* choose: multiple choice with real mistakes as distractors */
+function opts(q){
+ const it=q.it,c=q.k==='c',right=form(q),other=c?it.s:it.c,suf=c?'er':'est',pre=c?'more':'most',b=it.b;
+ let cand;
+ if(it.rule==='er')cand=[other,pre+' '+b,pre+' '+right,b];
+ else if(it.rule==='irr')cand=[other,b+suf,pre+' '+right,b];
+ else if(it.rule==='more')cand=[other,b+suf,pre+' '+b+suf,b];
+ else cand=[other,b+suf,pre+' '+b,b];
+ const out=[];cand.forEach(x=>{if(x!==right&&!out.includes(x))out.push(x)});
+ return shuf(out.slice(0,3).concat(right));
+}
+function rChoose(q){
+ const it=q.it,p=S[it.b][q.k==='c'?0:1].split('___'),test=mode==='test';
+ q.opts=q.opts||opts(q);
+ stage.innerHTML=meta()+'<div class="pc" id="pc"><div class="kicker">Choose the right form</div><p class="sent">'+esc(p[0])+'<span class="slot" id="sl">&nbsp;</span>'+esc(p[1])+'</p><div class="bs">adjective: <b>'+esc(it.b)+'</b></div><div class="fb" id="fb"></div></div>'+
+  '<div class="opts" id="op">'+q.opts.map(o=>'<button data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+ [].forEach.call($('op').querySelectorAll('button'),b=>b.onclick=()=>{
+  if(locked)return;locked=true;
+  const o=b.dataset.o,ok=o===form(q);record(q,ok,o);$('sl').textContent=o;
+  if(test){b.classList.add('pick');setTimeout(advance,260);return}
+  [].forEach.call($('op').querySelectorAll('button'),x=>{if(x.dataset.o===form(q))x.classList.add('ok')});
+  if(!ok)b.classList.add('ny');
+  $('pc').classList.add(ok?'ok':'ny');
+  $('fb').innerHTML=ok?'✓ Right. '+R[it.rule].why:'Not yet. It is <b>'+esc(form(q))+'</b>. '+R[it.rule].why+'<br><button class="nx" id="nx">Next ›</button>';
+  if(ok)setTimeout(advance,1300);else{$('nx').onclick=advance;armNext()}
+ });
+}
+
+/* the end of a round */
+const LAD=['learn','sort','gap','choose','test'];
+function endRun(){
+ const n=run.qs.length,m=run.right,pct=Math.round(m/n*100),b=+ls(bestKey(),0),nb=m>b;
+ if(nb)ss(bestKey(),m);
+ if(pct>=70){ss('done.'+tab+'.'+mode,'1');drawModes()}
+ const word=pct===100?'Perfect':pct>=75?'Strong':pct>=50?'Getting there':'Keep going';
+ $('eK').textContent=TN(tab)+' · '+MN(mode);$('eW').textContent=word;$('eN').textContent=m+' / '+n;
+ $('eS').textContent=pct+'% · best run '+run.top+(nb?' · new best':' · best '+Math.max(b,m)+' / '+n);
+ const wrong=run.log.filter(l=>!l.ok);
+ $('eL').innerHTML=wrong.length?'<ul class="rl">'+wrong.map(l=>{const q=l.q;
+   if(!q.t)return '<li><span>'+esc(q.it.b)+'</span><b>→ '+esc(q.it.c)+' / '+esc(q.it.s)+'</b></li>';
+   return '<li><span>'+esc(S[q.it.b][q.k==='c'?0:1]).replace('___','<u>'+esc(l.given||'—')+'</u>')+'</span><b>→ '+esc(form(q))+'</b></li>'}).join('')+'</ul>':'<p class="lp" style="margin-top:12px">Not a single slip.</p>';
+ const ix=LAD.indexOf(mode),nx=ix>=0&&ix<LAD.length-1?LAD[ix+1]:'list';
+ $('eX').textContent=nx==='list'?'Back to the list':'Next: '+MN(nx);
+ $('eX').onclick=()=>{closeOv('end');run=null;mode=nx;ss('mode',mode);render()};
+ $('eA').onclick=()=>{closeOv('end');run=null;render()};
+ $('end').classList.add('open');
+}
+
+/* keys */
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeOv('ov');return}
+ if($('ov').classList.contains('open')){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);return}
+ if(e.key==='Enter'&&nextCb){const f=nextCb;nextCb=null;f();return}
+ if(mode==='sort'&&!locked&&/^[123]$/.test(e.key)){const b=document.querySelectorAll('#bt button')[+e.key-1];if(b)b.click()}
+});
+
+render();
+})();
+</script>
+</body>
+</html>
